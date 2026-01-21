@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reuters/Ipsos Greenland Survey Analysis | January 2026</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0A3161;
+            --dark-navy: #051C38;
+            --red: #B31942;
+            --light-red: #D63D5C;
+            --white: #FFFFFF;
+            --cream: #F8F6F0;
+            --light-blue: #1A4B8C;
+            --gold: #C9A227;
+            --light-gray: #E8E8E8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, var(--cream) 0%, #ffffff 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--dark-navy) 100%);
+            padding: 28px 40px;
+            color: var(--white);
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--red) 0%, var(--red) 33%, var(--white) 33%, var(--white) 66%, var(--navy) 66%, var(--navy) 100%);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-badge {
+            background: var(--red);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .header-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 36px;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .header-subtitle {
+            opacity: 0.85;
+            font-size: 15px;
+        }
+
+        .header-logo {
+            text-align: right;
+        }
+
+        .logo-box {
+            width: 70px;
+            height: 70px;
+            background: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            margin-left: auto;
+        }
+
+        .logo-box span {
+            color: var(--navy);
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 28px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            border-bottom: 1px solid rgba(10, 49, 97, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            padding: 0 20px;
+            justify-content: center;
+        }
+
+        .nav-tab {
+            padding: 18px 24px;
+            background: transparent;
+            color: var(--navy);
+            border: none;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-tab:hover {
+            background: rgba(10, 49, 97, 0.05);
+        }
+
+        .nav-tab.active {
+            background: var(--navy);
+            color: var(--white);
+            border-bottom-color: var(--red);
+        }
+
+        .nav-tab .icon {
+            font-size: 18px;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Headers */
+        .section-header {
+            color: var(--navy);
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 3px solid var(--red);
+        }
+
+        .section-subheader {
+            color: var(--navy);
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin: 32px 0 18px 0;
+        }
+
+        /* Intro Box */
+        .intro-box {
+            background: linear-gradient(to right, var(--cream), var(--white));
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 36px;
+            border: 1px solid rgba(10, 49, 97, 0.12);
+            font-size: 17px;
+            line-height: 1.85;
+        }
+
+        /* Stat Cards */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-bottom: 36px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-blue) 100%);
+            border-radius: 14px;
+            padding: 26px;
+            color: var(--white);
+            box-shadow: 0 10px 40px rgba(10, 49, 97, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            right: -25px;
+            width: 110px;
+            height: 110px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+
+        .stat-card.red {
+            background: linear-gradient(135deg, var(--red) 0%, var(--light-red) 100%);
+        }
+
+        .stat-card.gold {
+            background: linear-gradient(135deg, var(--gold) 0%, #D4A92A 100%);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.92;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-detail {
+            font-size: 13px;
+            opacity: 0.82;
+        }
+
+        /* Insight Boxes */
+        .insight-box {
+            background: var(--white);
+            border-left: 5px solid var(--light-blue);
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .insight-box.warning {
+            border-left-color: var(--red);
+        }
+
+        .insight-box.success {
+            border-left-color: #2E7D32;
+        }
+
+        .insight-box.gold {
+            border-left-color: var(--gold);
+        }
+
+        .insight-box.hidden {
+            border-left-color: #7B1FA2;
+            background: linear-gradient(to right, #F3E5F5, var(--white));
+        }
+
+        .insight-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            margin-bottom: 10px;
+            color: var(--navy);
+        }
+
+        .insight-box.warning .insight-title { color: var(--red); }
+        .insight-box.success .insight-title { color: #2E7D32; }
+        .insight-box.gold .insight-title { color: var(--gold); }
+        .insight-box.hidden .insight-title { color: #7B1FA2; }
+
+        .insight-text {
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* Charts Container */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 28px;
+            margin-bottom: 36px;
+        }
+
+        .chart-box {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .chart-title {
+            color: var(--navy);
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 320px;
+        }
+
+        /* Data Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .data-table thead {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .data-table th {
+            padding: 14px 16px;
+            text-align: left;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .data-table tbody tr:nth-child(even) {
+            background: var(--cream);
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(10, 49, 97, 0.05);
+        }
+
+        .highlight-cell {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* Progress Bars */
+        .progress-item {
+            margin-bottom: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 6px;
+            height: 14px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 1.2s ease-out;
+        }
+
+        .progress-fill.navy { background: var(--navy); }
+        .progress-fill.red { background: var(--red); }
+        .progress-fill.gold { background: var(--gold); }
+
+        /* Comparison Bars */
+        .comparison-bar {
+            display: flex;
+            height: 32px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .comparison-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            transition: width 1s ease-out;
+        }
+
+        /* Recommendation Cards */
+        .rec-card {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            margin-bottom: 24px;
+            border-left: 5px solid var(--navy);
+        }
+
+        .rec-card.red { border-left-color: var(--red); }
+        .rec-card.gold { border-left-color: var(--gold); }
+        .rec-card.green { border-left-color: #2E7D32; }
+        .rec-card.purple { border-left-color: #7B1FA2; }
+
+        .rec-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 600;
+            margin-right: 12px;
+        }
+
+        .rec-card.red .rec-number { background: var(--red); }
+        .rec-card.gold .rec-number { background: var(--gold); }
+        .rec-card.green .rec-number { background: #2E7D32; }
+        .rec-card.purple .rec-number { background: #7B1FA2; }
+
+        .rec-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--navy);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .rec-text {
+            line-height: 1.75;
+            margin-bottom: 14px;
+        }
+
+        .rec-datapoint {
+            background: var(--cream);
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .rec-datapoint strong {
+            color: var(--navy);
+        }
+
+        /* Hidden Insights Section */
+        .hidden-insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 22px;
+            margin-bottom: 36px;
+        }
+
+        .hidden-insight-card {
+            background: linear-gradient(135deg, #F3E5F5 0%, var(--white) 100%);
+            border: 2px solid #CE93D8;
+            border-radius: 14px;
+            padding: 24px;
+            position: relative;
+        }
+
+        .hidden-badge {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: #7B1FA2;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .hidden-insight-card h4 {
+            color: #7B1FA2;
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            margin: 8px 0 12px 0;
+        }
+
+        .hidden-insight-card p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .hidden-metric {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #CE93D8;
+        }
+
+        .hidden-metric .value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #7B1FA2;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hidden-metric .label {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-navy);
+            color: var(--white);
+            padding: 28px 40px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-text {
+            font-size: 14px;
+        }
+
+        .footer-text p {
+            margin-bottom: 5px;
+        }
+
+        .footer-text small {
+            opacity: 0.7;
+            font-size: 12px;
+        }
+
+        .footer-contact {
+            text-align: right;
+        }
+
+        .footer-contact a {
+            color: var(--gold);
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+        }
+
+        .footer-contact a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-stripe {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .stripe-segment {
+            width: 50px;
+            height: 5px;
+            border-radius: 3px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-logo {
+                margin-top: 20px;
+                text-align: center;
+            }
+
+            .logo-box {
+                margin: 0 auto 8px auto;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .header-title {
+                font-size: 26px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-contact {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div>
+                <span class="header-badge">REUTERS / IPSOS</span>
+                <h1 class="header-title">Greenland Survey: American Public Opinion Analysis</h1>
+                <p class="header-subtitle">Survey conducted January 12-13, 2026 | N=1,217 Adults | Margin of Error: ±2.9%</p>
+            </div>
+            <div class="header-logo">
+                <div class="logo-box">
+                    <span>ip</span>
+                </div>
+                <small style="opacity: 0.8;">Powered by Ipsos<br>KnowledgePanel®</small>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <button class="nav-tab active" data-tab="executive">
+                <span class="icon">📊</span> Executive Summary
+            </button>
+            <button class="nav-tab" data-tab="redflags">
+                <span class="icon">🚩</span> Data Quality & Red Flags
+            </button>
+            <button class="nav-tab" data-tab="approval">
+                <span class="icon">🏛️</span> Presidential Approval
+            </button>
+            <button class="nav-tab" data-tab="greenland">
+                <span class="icon">🌍</span> Greenland Analysis
+            </button>
+            <button class="nav-tab" data-tab="military">
+                <span class="icon">🎖️</span> Military & Foreign Policy
+            </button>
+            <button class="nav-tab" data-tab="elections">
+                <span class="icon">🗳️</span> 2026 Elections
+            </button>
+            <button class="nav-tab" data-tab="hidden">
+                <span class="icon">🔍</span> Hidden Insights
+            </button>
+            <button class="nav-tab" data-tab="recommendations">
+                <span class="icon">💡</span> Recommendations
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Executive Summary Tab -->
+        <div id="executive" class="tab-content active">
+            <h2 class="section-header">Executive Summary</h2>
+            
+            <div class="intro-box">
+                This Reuters/Ipsos survey, conducted January 12-13, 2026, provides a comprehensive examination of American public opinion on presidential approval, the controversial Greenland acquisition debate, military policy perspectives, and priorities heading into the 2026 congressional elections. Based on 1,217 interviews with American adults using Ipsos's probability-based KnowledgePanel®, this analysis reveals significant partisan divisions alongside surprising areas of cross-party consensus.
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Overall Presidential Approval</div>
+                    <div class="stat-value">41%</div>
+                    <div class="stat-detail">Approve of Trump's job performance</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-label">Greenland Acquisition Support</div>
+                    <div class="stat-value">17%</div>
+                    <div class="stat-detail">Approve U.S. efforts to acquire</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Military Force Opposition</div>
+                    <div class="stat-value">71%</div>
+                    <div class="stat-detail">Say military action is a "bad idea"</div>
+                </div>
+                <div class="stat-card gold">
+                    <div class="stat-label">NATO Alliance Concerns</div>
+                    <div class="stat-value">66%</div>
+                    <div class="stat-detail">Worried about alliance damage</div>
+                </div>
+            </div>
+
+            <h3 class="section-subheader">Key Findings at a Glance</h3>
+
+            <div class="insight-box warning">
+                <div class="insight-title">⚠️ Extreme Partisan Polarization</div>
+                <div class="insight-text">
+                    Presidential approval reveals an <strong>81-point partisan gap</strong>: 86% of Republicans approve versus only 5% of Democrats. This polarization extends to virtually every policy question in the survey, making bipartisan consensus on most issues nearly impossible. The intensity gap is equally stark—43% strongly disapprove overall versus just 19% who strongly approve.
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-title">📉 Limited Public Mandate for Greenland Acquisition</div>
+                <div class="insight-text">
+                    Only 17% of Americans approve of U.S. efforts to acquire Greenland, with 47% disapproving and 35% unsure. Critically, even among Republicans, <strong>46% remain unsure</strong> about supporting acquisition—suggesting this is not a galvanizing base issue despite presidential rhetoric.
+                </div>
+            </div>
+
+            <div class="insight-box success">
+                <div class="insight-title">✓ Rare Bipartisan Agreement: No Military Force</div>
+                <div class="insight-text">
+                    71% of Americans consider using military force to take Greenland a "bad idea"—including <strong>60% of Republicans</strong>. This represents one of the few areas of meaningful cross-partisan agreement in the survey, with opposition spanning all demographic and political groups.
+                </div>
+            </div>
+
+            <div class="insight-box gold">
+                <div class="insight-title">💰 Economic Concerns Dominate 2026 Outlook</div>
+                <div class="insight-text">
+                    Cost of living (39%) significantly outpaces all other issues as the most important voting factor for 2026 congressional elections. This economic focus crosses party lines, with independents ranking it even higher at 42%—making it the key battleground for persuadable voters.
+                </div>
+            </div>
+
+            <div class="insight-box hidden">
+                <div class="insight-title">🔍 Hidden Finding: The "Strategic Importance" Disconnect</div>
+                <div class="insight-text">
+                    While 33% view Greenland as strategically important to U.S. interests, only 17% support acquisition efforts—a <strong>16-point gap</strong> revealing Americans can acknowledge strategic value without supporting territorial expansion. This nuance is often lost in public debate.
+                </div>
+            </div>
+        </div>
+
+        <!-- Presidential Approval Tab -->
+        <div id="approval" class="tab-content">
+            <h2 class="section-header">Presidential Approval Analysis</h2>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Net Approval</div>
+                    <div class="stat-value">-16</div>
+                    <div class="stat-detail">41% approve - 57% disapprove</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-label">Strong Disapproval</div>
+                    <div class="stat-value">43%</div>
+                    <div class="stat-detail">2.3x higher than strong approval (19%)</div>
+                </div>
+                <div class="stat-card gold">
+                    <div class="stat-label">Partisan Gap</div>
+                    <div class="stat-value">81pts</div>
+                    <div class="stat-detail">86% Rep vs 5% Dem approval</div>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-box">
+                    <h4 class="chart-title">Overall Job Approval by Party</h4>
+                    <div class="chart-container">
+                        <canvas id="approvalChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h4 class="chart-title">Approval Intensity Distribution</h4>
+                    <div class="chart-container">
+                        <canvas id="intensityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-subheader">Issue-Specific Approval Ratings</h3>
+
+            <div class="chart-box" style="margin-bottom: 28px;">
+                <h4 class="chart-title">Approval by Issue (% Approve)</h4>
+                <div class="chart-container" style="height: 380px;">
+                    <canvas id="issueApprovalChart"></canvas>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Issue</th>
+                        <th>Total Approve</th>
+                        <th>Democrats</th>
+                        <th>Republicans</th>
+                        <th>Independents</th>
+                        <th>Partisan Gap</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Crime</strong></td>
+                        <td class="highlight-cell">42%</td>
+                        <td>10%</td>
+                        <td>87%</td>
+                        <td>29%</td>
+                        <td style="color: var(--red);">77 pts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>U.S. Economy</strong></td>
+                        <td class="highlight-cell">36%</td>
+                        <td>6%</td>
+                        <td>80%</td>
+                        <td>24%</td>
+                        <td style="color: var(--red);">74 pts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Venezuela</strong></td>
+                        <td class="highlight-cell">36%</td>
+                        <td>6%</td>
+                        <td>79%</td>
+                        <td>24%</td>
+                        <td style="color: var(--red);">73 pts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>U.S. Foreign Policy</strong></td>
+                        <td class="highlight-cell">34%</td>
+                        <td>3%</td>
+                        <td>78%</td>
+                        <td>21%</td>
+                        <td style="color: var(--red);">75 pts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Iran</strong></td>
+                        <td class="highlight-cell">33%</td>
+                        <td>5%</td>
+                        <td>72%</td>
+                        <td>22%</td>
+                        <td style="color: var(--red);">67 pts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cost of Living</strong></td>
+                        <td class="highlight-cell">30%</td>
+                        <td>4%</td>
+                        <td>70%</td>
+                        <td>18%</td>
+                        <td style="color: var(--red);">66 pts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Epstein Files</strong></td>
+                        <td class="highlight-cell">21%</td>
+                        <td>3%</td>
+                        <td>47%</td>
+                        <td>13%</td>
+                        <td style="color: var(--red);">44 pts</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="insight-box">
+                <div class="insight-title">📊 Analysis: Crime Tops, Epstein Files Bottom</div>
+                <div class="insight-text">
+                    Crime handling (42%) receives Trump's highest issue approval, while handling of the Epstein files (21%) receives the lowest—with only 47% Republican approval compared to 70-87% on other issues. The 26% "Don't Know" rate on Epstein files suggests either unfamiliarity or reluctance to opine.
+                </div>
+            </div>
+
+            <div class="insight-box hidden">
+                <div class="insight-title">🔍 Hidden Insight: The Cost of Living Paradox</div>
+                <div class="insight-text">
+                    Cost of living approval (30%) is the second-lowest issue rating, yet it's the #1 voting priority (39%). This 9-point gap between low approval and high salience creates potential vulnerability—voters prioritize an issue where they're least satisfied with current handling.
+                </div>
+            </div>
+        </div>
+
+        <!-- Greenland Analysis Tab -->
+        <div id="greenland" class="tab-content">
+            <h2 class="section-header">Greenland Acquisition Analysis</h2>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Heard About Efforts</div>
+                    <div class="stat-value">78%</div>
+                    <div class="stat-detail">Have heard at least "a little"</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-label">Approve Acquisition</div>
+                    <div class="stat-value">17%</div>
+                    <div class="stat-detail">vs 47% disapprove, 35% unsure</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Oppose Military Force</div>
+                    <div class="stat-value">71%</div>
+                    <div class="stat-detail">Say using force is "bad idea"</div>
+                </div>
+                <div class="stat-card gold">
+                    <div class="stat-label">Support Additional Bases</div>
+                    <div class="stat-value">33%</div>
+                    <div class="stat-detail">Under existing agreements</div>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-box">
+                    <h4 class="chart-title">Awareness of U.S. Greenland Efforts</h4>
+                    <div class="chart-container">
+                        <canvas id="awarenessChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h4 class="chart-title">Approval of Acquisition Efforts by Party</h4>
+                    <div class="chart-container">
+                        <canvas id="greenlandApprovalChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-subheader">Strategic Importance vs. Acquisition Support</h3>
+
+            <div class="chart-box" style="margin-bottom: 28px;">
+                <h4 class="chart-title">The 16-Point Disconnect</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 20px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 64px; font-weight: 700; color: var(--navy); font-family: 'Playfair Display', serif;">33%</div>
+                        <div style="font-size: 16px; color: #666;">View Greenland as<br><strong>strategically important</strong></div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 64px; font-weight: 700; color: var(--red); font-family: 'Playfair Display', serif;">17%</div>
+                        <div style="font-size: 16px; color: #666;">Support U.S.<br><strong>acquisition efforts</strong></div>
+                    </div>
+                </div>
+                <p style="text-align: center; color: #666; font-size: 14px; margin-top: 10px;">
+                    Nearly half of those who see strategic value still don't support acquisition
+                </p>
+            </div>
+
+            <h3 class="section-subheader">Military Force Question</h3>
+
+            <div class="chart-box" style="margin-bottom: 28px;">
+                <h4 class="chart-title">Using Military Force to Take Greenland from Denmark</h4>
+                <div class="chart-container">
+                    <canvas id="militaryForceChart"></canvas>
+                </div>
+            </div>
+
+            <div class="insight-box success">
+                <div class="insight-title">✓ Bipartisan Rejection of Military Force</div>
+                <div class="insight-text">
+                    A strong majority across party lines (71% overall) oppose using military force to acquire Greenland. Even among Republicans, <strong>60% say it's a bad idea</strong>, with only 8% supporting. This represents rare cross-partisan consensus that could constrain policy options.
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-title">🏗️ The "Additional Bases" Middle Ground</div>
+                <div class="insight-text">
+                    33% support building additional U.S. military bases on Greenland under existing agreements—nearly <strong>double the 17%</strong> who support acquisition. This suggests an appetite for expanded strategic presence short of territorial control, potentially offering a face-saving policy pivot.
+                </div>
+            </div>
+
+            <div class="insight-box hidden">
+                <div class="insight-title">🔍 Hidden Insight: Democrats More Informed Than Republicans</div>
+                <div class="insight-text">
+                    45% of Democrats have heard "a lot" about Greenland efforts versus only 25% of Republicans. This 20-point awareness gap is counterintuitive given the administration's focus—suggesting Democratic media ecosystems are covering the story more intensively than conservative outlets.
+                </div>
+            </div>
+
+            <div class="insight-box hidden">
+                <div class="insight-title">🔍 Hidden Insight: Republican Uncertainty Problem</div>
+                <div class="insight-text">
+                    46% of Republicans are "not sure" about Greenland acquisition—the highest uncertainty rate across parties. Despite being the president's signature foreign policy initiative, <strong>less than half of his own party</strong> actively supports it. This suggests messaging hasn't penetrated the base.
+                </div>
+            </div>
+        </div>
+
+        <!-- Military & Foreign Policy Tab -->
+        <div id="military" class="tab-content">
+            <h2 class="section-header">Military & Foreign Policy Views</h2>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Follow International Law</div>
+                    <div class="stat-value">84%</div>
+                    <div class="stat-detail">Believe U.S. should follow treaties</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-label">NATO Concerns</div>
+                    <div class="stat-value">66%</div>
+                    <div class="stat-detail">Concerned about alliance damage</div>
+                </div>
+                <div class="stat-card gold">
+                    <div class="stat-label">Only for Direct Threats</div>
+                    <div class="stat-value">69%</div>
+                    <div class="stat-detail">Military for imminent threats only</div>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-box">
+                    <h4 class="chart-title">Concern About NATO Alliance Damage</h4>
+                    <div class="chart-container">
+                        <canvas id="natoChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h4 class="chart-title">International Law Adherence</h4>
+                    <div class="chart-container">
+                        <canvas id="intlLawChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-subheader">Military Policy Statements: Agreement Levels</h3>
+
+            <div class="chart-box" style="margin-bottom: 28px;">
+                <div style="padding: 10px 0;">
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span><strong>Military only for direct/imminent threats</strong></span>
+                            <span>69% Agree | 18% Disagree</span>
+                        </div>
+                        <div class="comparison-bar">
+                            <div class="comparison-segment" style="width: 69%; background: var(--navy);">69%</div>
+                            <div class="comparison-segment" style="width: 18%; background: var(--red);">18%</div>
+                            <div class="comparison-segment" style="width: 13%; background: #999; font-size: 11px;">13%</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span><strong>Dominate Western Hemisphere affairs</strong></span>
+                            <span>33% Agree | 41% Disagree</span>
+                        </div>
+                        <div class="comparison-bar">
+                            <div class="comparison-segment" style="width: 33%; background: var(--navy);">33%</div>
+                            <div class="comparison-segment" style="width: 41%; background: var(--red);">41%</div>
+                            <div class="comparison-segment" style="width: 26%; background: #999; font-size: 11px;">26%</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span><strong>Use military force for new territory (Greenland, Panama)</strong></span>
+                            <span>10% Agree | 69% Disagree</span>
+                        </div>
+                        <div class="comparison-bar">
+                            <div class="comparison-segment" style="width: 10%; background: var(--navy);">10%</div>
+                            <div class="comparison-segment" style="width: 69%; background: var(--red);">69%</div>
+                            <div class="comparison-segment" style="width: 21%; background: #999; font-size: 11px;">21%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-subheader">Impact of Trump's Military Willingness</h3>
+
+            <div class="chart-box" style="margin-bottom: 28px;">
+                <h4 class="chart-title">Does Trump's Willingness to Use Military Force Strengthen or Weaken U.S. Position?</h4>
+                <div class="chart-container">
+                    <canvas id="strengthWeakenChart"></canvas>
+                </div>
+            </div>
+
+            <div class="insight-box warning">
+                <div class="insight-title">⚠️ Majority See Military Stance as Weakening U.S.</div>
+                <div class="insight-text">
+                    52% believe Trump's willingness to use military force weakens the U.S. position in the world, versus 43% who say it strengthens. Views are sharply partisan: <strong>87% of Democrats</strong> say weakens vs. only 13% of Republicans—but notably, 32% of independents side with "strengthens."
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-title">📊 Long-Term Greenland Impact Assessment</div>
+                <div class="insight-text">
+                    45% believe U.S. efforts to acquire Greenland will be <strong>bad for the United States</strong> over the long term, while only 24% see it as beneficial. A significant 28% expect no major impact either way. Among Republicans, the plurality (31%) also expect no significant impact.
+                </div>
+            </div>
+
+            <div class="insight-box hidden">
+                <div class="insight-title">🔍 Hidden Insight: Intra-Republican Divide on Interventionism</div>
+                <div class="insight-text">
+                    While 57% of Republicans support "dominating Western Hemisphere affairs," <strong>60% agree</strong> military should only engage for direct threats—a logical tension. Additionally, 30% of Republicans disagree with hemisphere dominance policy, revealing a meaningful isolationist faction within the party.
+                </div>
+            </div>
+
+            <div class="insight-box hidden">
+                <div class="insight-title">🔍 Hidden Insight: International Law as Bipartisan Anchor</div>
+                <div class="insight-text">
+                    84% agree U.S. should follow international laws and treaties—including <strong>77% of Republicans</strong>. Even on this charged topic, only 19% of Republicans favor breaking international law. This creates potential leverage for diplomatic approaches that emphasize legal frameworks.
+                </div>
+            </div>
+        </div>
+
+        <!-- 2026 Elections Tab -->
+        <div id="elections" class="tab-content">
+            <h2 class="section-header">2026 Congressional Election Outlook</h2>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Democratic Candidate</div>
+                    <div class="stat-value">35%</div>
+                    <div class="stat-detail">Would vote Democratic</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-label">Republican Candidate</div>
+                    <div class="stat-value">32%</div>
+                    <div class="stat-detail">Would vote Republican</div>
+                </div>
+                <div class="stat-card gold">
+                    <div class="stat-label">Undecided/Other/Won't Vote</div>
+                    <div class="stat-value">33%</div>
+                    <div class="stat-detail">Persuadable or disengaged</div>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-box">
+                    <h4 class="chart-title">Congressional Vote Intent</h4>
+                    <div class="chart-container">
+                        <canvas id="voteIntentChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h4 class="chart-title">Most Important Voting Issue</h4>
+                    <div class="chart-container">
+                        <canvas id="votingIssuesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-subheader">Issue Priorities by Party Affiliation</h3>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Voting Issue</th>
+                        <th>Total</th>
+                        <th>Democrats</th>
+                        <th>Republicans</th>
+                        <th>Independents</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Cost of Living</strong></td>
+                        <td class="highlight-cell">39%</td>
+                        <td>31%</td>
+                        <td>40%</td>
+                        <td style="color: var(--gold); font-weight: 700;">42%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Democratic Values/Norms</strong></td>
+                        <td class="highlight-cell">25%</td>
+                        <td style="color: var(--navy); font-weight: 700;">50%</td>
+                        <td>10%</td>
+                        <td>20%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Immigration</strong></td>
+                        <td class="highlight-cell">17%</td>
+                        <td>11%</td>
+                        <td style="color: var(--red); font-weight: 700;">29%</td>
+                        <td>11%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Crime</strong></td>
+                        <td class="highlight-cell">7%</td>
+                        <td>3%</td>
+                        <td>13%</td>
+                        <td>6%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Something Else</strong></td>
+                        <td class="highlight-cell">8%</td>
+                        <td>5%</td>
+                        <td>5%</td>
+                        <td style="color: var(--gold); font-weight: 700;">13%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="insight-box gold">
+                <div class="insight-title">💰 Cost of Living: The Persuasion Battleground</div>
+                <div class="insight-text">
+                    Independents rank cost of living highest at 42%—even above partisans (31% Dem, 40% Rep). Candidates who credibly address economic concerns have the clearest path to winning persuadable voters who will determine 2026 outcomes.
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-title">🔄 Democratic Values: The Party Priority Gap</div>
+                <div class="insight-text">
+                    "Democratic values and norms" is the #1 issue for Democrats (50%) but ranks only 10% among Republicans and 20% among independents. This <strong>40-point gap</strong> with the GOP base suggests limited cross-partisan appeal for democracy-focused messaging.
+                </div>
+            </div>
+
+            <div class="insight-box hidden">
+                <div class="insight-title">🔍 Hidden Insight: The Disengaged Independent Problem</div>
+                <div class="insight-text">
+                    Among independents: 20% say they won't vote, 29% don't know who they'd support, and 8% favor other parties—totaling <strong>57% not committed</strong> to either major party. This represents both massive opportunity and warning sign for turnout-dependent strategies.
+                </div>
+            </div>
+
+            <div class="insight-box hidden">
+                <div class="insight-title">🔍 Hidden Insight: Voter Registration Gap</div>
+                <div class="insight-text">
+                    Only <strong>61% of independents</strong> are registered to vote at their current address, compared to 81% of Democrats and 84% of Republicans. This 20+ point registration gap means independent "support" may not translate to actual votes without registration drives.
+                </div>
+            </div>
+
+            <div class="insight-box hidden">
+                <div class="insight-title">🔍 Hidden Insight: Crime Approval vs. Crime Priority Disconnect</div>
+                <div class="insight-text">
+                    Crime receives Trump's <strong>highest issue approval</strong> (42%), yet only 7% rank it as their top voting issue. Republicans give 87% approval on crime handling but only 13% list it as their priority. This suggests crime is a "settled" issue for the base rather than a mobilization driver.
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden Insights Tab -->
+        <div id="hidden" class="tab-content">
+            <h2 class="section-header">Hidden Insights & Deep Analysis</h2>
+
+            <div class="intro-box" style="background: linear-gradient(to right, #F3E5F5, var(--white)); border-color: #CE93D8;">
+                Beyond headline numbers, survey data often contains subtle patterns, contradictions, and overlooked findings that reveal deeper truths about public opinion. This section surfaces insights that may not appear in standard reporting but carry significant strategic and analytical value.
+            </div>
+
+            <h3 class="section-subheader">🔍 Intensity & Certainty Gaps</h3>
+
+            <div class="hidden-insight-grid">
+                <div class="hidden-insight-card">
+                    <span class="hidden-badge">INTENSITY GAP</span>
+                    <h4>The 2.3x Disapproval Intensity</h4>
+                    <p>Strong disapproval (43%) is 2.3 times higher than strong approval (19%). This intensity asymmetry suggests opposition is more motivated and likely to mobilize, while support is softer and potentially more vulnerable to erosion.</p>
+                    <div class="hidden-metric">
+                        <span class="value">43%</span>
+                        <span class="label">strongly disapprove vs. 19% strongly approve</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card">
+                    <span class="hidden-badge">UNCERTAINTY</span>
+                    <h4>The Iran Knowledge Gap</h4>
+                    <p>22% "don't know" how to rate Trump's handling of Iran—the highest uncertainty rate of any issue. Combined with 31% of independents unsure, Iran policy opinions remain highly malleable and subject to future events.</p>
+                    <div class="hidden-metric">
+                        <span class="value">22%</span>
+                        <span class="label">don't know on Iran (highest of all issues)</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card">
+                    <span class="hidden-badge">AWARENESS GAP</span>
+                    <h4>Democrats More Informed on Greenland</h4>
+                    <p>45% of Democrats have heard "a lot" about Greenland efforts vs. only 25% of Republicans—a 20-point gap. Opposition party is following administration's signature initiative more closely than supporters.</p>
+                    <div class="hidden-metric">
+                        <span class="value">20pts</span>
+                        <span class="label">awareness gap (Dem higher than Rep)</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card">
+                    <span class="hidden-badge">BASE SOFTNESS</span>
+                    <h4>Republican Greenland Uncertainty</h4>
+                    <p>46% of Republicans are "not sure" about supporting Greenland acquisition—the president's own initiative. Less than half the base (40%) actively supports it, revealing significant persuasion work remaining.</p>
+                    <div class="hidden-metric">
+                        <span class="value">46%</span>
+                        <span class="label">of Republicans unsure on acquisition</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-subheader">🔍 Paradoxes & Contradictions</h3>
+
+            <div class="hidden-insight-grid">
+                <div class="hidden-insight-card">
+                    <span class="hidden-badge">PARADOX</span>
+                    <h4>Strategic Value ≠ Acquisition Support</h4>
+                    <p>33% view Greenland as strategically important, but only 17% support acquisition—a 16-point gap. Americans can acknowledge strategic value without endorsing territorial expansion, nuance lost in binary debates.</p>
+                    <div class="hidden-metric">
+                        <span class="value">16pts</span>
+                        <span class="label">gap between importance & support</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card">
+                    <span class="hidden-badge">PARADOX</span>
+                    <h4>Cost of Living: Low Approval, High Priority</h4>
+                    <p>Cost of living approval (30%) is among the lowest, yet it's the #1 voting priority (39%). Voters are most focused on the issue where they're least satisfied—creating vulnerability and opportunity.</p>
+                    <div class="hidden-metric">
+                        <span class="value">9pts</span>
+                        <span class="label">gap between priority (39%) and approval (30%)</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card">
+                    <span class="hidden-badge">PARADOX</span>
+                    <h4>Crime: High Approval, Low Priority</h4>
+                    <p>Crime gets highest approval (42%) but only 7% rank it as top voting issue. Success on crime hasn't translated to electoral salience—voters treat it as "solved" rather than motivating.</p>
+                    <div class="hidden-metric">
+                        <span class="value">35pts</span>
+                        <span class="label">gap between approval (42%) and priority (7%)</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card">
+                    <span class="hidden-badge">PARADOX</span>
+                    <h4>Republican Interventionism Tension</h4>
+                    <p>57% of Republicans favor "dominating Western Hemisphere," but 60% say military should only engage for direct threats. These positions are logically contradictory, suggesting incomplete policy framework.</p>
+                    <div class="hidden-metric">
+                        <span class="value">3pts</span>
+                        <span class="label">spread between conflicting positions</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-subheader">🔍 Underreported Findings</h3>
+
+            <div class="hidden-insight-grid">
+                <div class="hidden-insight-card">
+                    <span class="hidden-badge">OVERLOOKED</span>
+                    <h4>The Epstein Files Outlier</h4>
+                    <p>Only 47% Republican approval on Epstein files—26 points below crime (87%). Combined with 26% "don't know," this issue uniquely underperforms within the GOP base. Possible discomfort with topic or handling.</p>
+                    <div class="hidden-metric">
+                        <span class="value">47%</span>
+                        <span class="label">GOP approval (lowest of all issues)</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card">
+                    <span class="hidden-badge">OVERLOOKED</span>
+                    <h4>Independent Registration Crisis</h4>
+                    <p>Only 61% of independents are registered vs. 84% of Republicans and 81% of Democrats. Any strategy relying on independent support must account for this 20+ point registration deficit.</p>
+                    <div class="hidden-metric">
+                        <span class="value">61%</span>
+                        <span class="label">independent registration rate</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card">
+                    <span class="hidden-badge">OVERLOOKED</span>
+                    <h4>The "Something Else" Signal</h4>
+                    <p>13% of independents cite "something else" as their top voting issue—highest of any group. This suggests conventional issue framing (economy, immigration, crime) fails to capture independent priorities.</p>
+                    <div class="hidden-metric">
+                        <span class="value">13%</span>
+                        <span class="label">independents choosing "something else"</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card">
+                    <span class="hidden-badge">OVERLOOKED</span>
+                    <h4>Bases Support Middle Ground</h4>
+                    <p>33% support additional military bases on Greenland under existing agreements—nearly 2x the 17% supporting acquisition. A pragmatic middle path exists with measurably more support.</p>
+                    <div class="hidden-metric">
+                        <span class="value">2x</span>
+                        <span class="label">more support for bases vs. acquisition</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-subheader">🔍 Cross-Tabulation Insights</h3>
+
+            <div class="chart-box">
+                <h4 class="chart-title">The Partisan Polarization Spectrum (Points Gap Between Rep & Dem)</h4>
+                <div class="chart-container" style="height: 350px;">
+                    <canvas id="polarizationChart"></canvas>
+                </div>
+            </div>
+
+            <div class="insight-box hidden" style="margin-top: 28px;">
+                <div class="insight-title">🔍 Polarization Pattern Analysis</div>
+                <div class="insight-text">
+                    The partisan gap ranges from 44 points (Epstein files) to 81 points (overall approval). Notably, gaps are <strong>smallest on newer/unfamiliar topics</strong> (Epstein at 44, Iran at 67) and largest on core political identifiers (overall approval at 81). This suggests partisan sorting is most complete on familiar political questions but leaves room for movement on emerging issues.
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations Tab -->
+        <div id="recommendations" class="tab-content">
+            <h2 class="section-header">Strategic Recommendations</h2>
+
+            <div class="intro-box">
+                The following recommendations are derived from objective analysis of survey data, presented without partisan bias to inform strategic decision-making for policymakers, analysts, campaigns, and stakeholders across the political spectrum. Each recommendation is grounded in specific data points from this survey.
+            </div>
+
+            <div class="rec-card">
+                <div class="rec-title">
+                    <span class="rec-number">1</span>
+                    For Policymakers: Recalibrate Greenland Strategy Toward Cooperation
+                </div>
+                <p class="rec-text">
+                    With only 17% public support for acquisition and 71% opposing military force, current rhetoric lacks popular mandate. The data suggests a policy pivot: emphasize cooperative frameworks (33% support additional bases under existing agreements) rather than territorial acquisition. This approach achieves strategic objectives without the diplomatic costs that concern 66% of Americans.
+                </p>
+                <div class="rec-datapoint">
+                    <strong>Key Data:</strong> Support for bases (33%) is nearly 2x support for acquisition (17%). Even 56% of Republicans support additional bases—higher than the 40% supporting acquisition.
+                </div>
+            </div>
+
+            <div class="rec-card red">
+                <div class="rec-title">
+                    <span class="rec-number">2</span>
+                    For Campaign Strategists: Lead with Economic Messaging
+                </div>
+                <p class="rec-text">
+                    Cost of living dominates as the #1 voting issue (39% overall, 42% among independents) while receiving relatively low approval (30%). This creates a clear strategic imperative: candidates who credibly address economic concerns—not foreign policy or immigration—have the strongest path to persuading swing voters.
+                </p>
+                <div class="rec-datapoint">
+                    <strong>Key Data:</strong> Immigration ranks 2nd at 17% but is heavily partisan (29% Rep vs 11% Dem/Ind). Economic messaging has broader appeal across party lines.
+                </div>
+            </div>
+
+            <div class="rec-card gold">
+                <div class="rec-title">
+                    <span class="rec-number">3</span>
+                    For Political Analysts: Track Independent Voter Trajectory
+                </div>
+                <p class="rec-text">
+                    Independents (N=480) show concerning signals for incumbents: 65% disapproval, 51% opposing Greenland efforts, and economic priorities misaligned with partisan messaging. However, 57% are not committed to either party (undecided, won't vote, or other). This cohort represents maximum uncertainty—monitor for shifts.
+                </p>
+                <div class="rec-datapoint">
+                    <strong>Key Data:</strong> 37% of independents remain unsure about Greenland acquisition—persuadable in either direction. 61% registration rate limits their electoral impact.
+                </div>
+            </div>
+
+            <div class="rec-card green">
+                <div class="rec-title">
+                    <span class="rec-number">4</span>
+                    For Diplomats: Leverage Bipartisan International Law Consensus
+                </div>
+                <p class="rec-text">
+                    Despite extreme polarization, 84% of Americans—including 77% of Republicans—believe the U.S. should follow international laws and treaties. This provides foundation for diplomatic approaches that maintain alliances while pursuing national interests within legal frameworks rather than through unilateral action.
+                </p>
+                <div class="rec-datapoint">
+                    <strong>Key Data:</strong> 69% agree military should only engage for direct threats. Only 11% support breaking international law to get what America wants.
+                </div>
+            </div>
+
+            <div class="rec-card purple">
+                <div class="rec-title">
+                    <span class="rec-number">5</span>
+                    For Media & Communicators: Address Information Asymmetries
+                </div>
+                <p class="rec-text">
+                    High "Don't Know" rates on specific issues (22% on Iran, 19% on Epstein files, 35% unsure on Greenland) indicate significant information gaps. Public opinion may shift substantially as awareness increases. The 20-point awareness gap between Democrats (45% "a lot") and Republicans (25%) on Greenland suggests uneven media coverage.
+                </p>
+                <div class="rec-datapoint">
+                    <strong>Key Data:</strong> 21% have heard "nothing at all" about U.S. Greenland efforts. Opinion formation remains incomplete, creating opportunity for informational interventions.
+                </div>
+            </div>
+
+            <div class="rec-card">
+                <div class="rec-title">
+                    <span class="rec-number">6</span>
+                    For Republican Strategists: Shore Up Base on Signature Issues
+                </div>
+                <p class="rec-text">
+                    The administration's Greenland initiative has not penetrated the Republican base: 46% remain unsure about supporting acquisition. Similarly, Epstein files handling receives only 47% GOP approval—26 points below crime. Before expanding the political map, ensure core supporters are consolidated on key initiatives.
+                </p>
+                <div class="rec-datapoint">
+                    <strong>Key Data:</strong> Republican awareness of Greenland efforts (25% "a lot") trails Democrats (45%) by 20 points—unusual for a signature administration policy.
+                </div>
+            </div>
+
+            <div class="rec-card red">
+                <div class="rec-title">
+                    <span class="rec-number">7</span>
+                    For Democratic Strategists: Expand Beyond "Values" Messaging
+                </div>
+                <p class="rec-text">
+                    "Democratic values and norms" is the #1 issue for Democrats (50%) but ranks only 20% among independents and 10% among Republicans. To build winning coalitions, supplement values messaging with economic credibility—independents' top priority at 42%. Values alone won't persuade swing voters.
+                </p>
+                <div class="rec-datapoint">
+                    <strong>Key Data:</strong> 27% of independents would vote Democratic vs. 14% Republican, but 57% are uncommitted—persuadable through issue alignment rather than partisan identity.
+                </div>
+            </div>
+
+            <div style="background: var(--dark-navy); color: white; padding: 28px; border-radius: 14px; margin-top: 36px;">
+                <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 14px;">Methodological Note</h3>
+                <p style="font-size: 14px; line-height: 1.7; opacity: 0.9;">
+                    These recommendations are based on a probability sample of 1,217 U.S. adults with a margin of error of ±2.9% at the 95% confidence level. Subgroup analyses (by party, for example) have higher margins of error. Recommendations reflect data-driven insights and do not constitute endorsement of any political position, party, or candidate. Analysis performed independently for informational purposes.
+                </p>
+            </div>
+        </div>
+
+        <!-- Red Flags & Data Quality Tab -->
+        <div id="redflags" class="tab-content">
+            <h2 class="section-header">🚩 Data Quality Assessment & Red Flags</h2>
+
+            <div class="intro-box" style="background: linear-gradient(to right, #FFEBEE, var(--white)); border-color: var(--red);">
+                <strong>Critical Evaluation:</strong> While Reuters/Ipsos is a reputable polling partnership using probability-based methodology, no survey is without limitations. This assessment identifies potential concerns that analysts should consider when interpreting results. Red flags don't necessarily invalidate findings but warrant caution in how data is used and communicated.
+            </div>
+
+            <!-- Reliability Score Card -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 36px;">
+                <div class="stat-card" style="background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);">
+                    <div class="stat-label">Methodology Score</div>
+                    <div class="stat-value">8/10</div>
+                    <div class="stat-detail">Probability-based panel</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, var(--gold) 0%, #D4A92A 100%);">
+                    <div class="stat-label">Sample Quality</div>
+                    <div class="stat-value">7/10</div>
+                    <div class="stat-detail">Good size, some concerns</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, var(--gold) 0%, #D4A92A 100%);">
+                    <div class="stat-label">Question Design</div>
+                    <div class="stat-value">6/10</div>
+                    <div class="stat-detail">Some loaded wording</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-label">Red Flag Count</div>
+                    <div class="stat-value">9</div>
+                    <div class="stat-detail">Issues identified</div>
+                </div>
+            </div>
+
+            <h3 class="section-subheader">✅ Methodological Strengths</h3>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 36px;">
+                <div class="insight-box success">
+                    <div class="insight-title">✓ Probability-Based Sampling (KnowledgePanel®)</div>
+                    <div class="insight-text">
+                        Ipsos's KnowledgePanel uses address-based sampling (ABS) to recruit participants, making it one of the <strong>gold-standard online panels</strong>. Unlike opt-in internet panels, this approach provides a known probability of selection, enabling valid statistical inference.
+                    </div>
+                </div>
+                <div class="insight-box success">
+                    <div class="insight-title">✓ Adequate Sample Size</div>
+                    <div class="insight-text">
+                        N=1,217 provides a reasonable margin of error (±2.9%) for national estimates. The sample size is sufficient for top-line analysis, though subgroup breakdowns have higher uncertainty.
+                    </div>
+                </div>
+                <div class="insight-box success">
+                    <div class="insight-title">✓ Comprehensive Weighting</div>
+                    <div class="insight-text">
+                        Data weighted for gender, age, race/ethnicity, education, income, region, metro status, 2024 vote choice, and party ID. Multi-variable weighting helps correct for known biases in panel composition.
+                    </div>
+                </div>
+                <div class="insight-box success">
+                    <div class="insight-title">✓ Low Design Effect (1.06)</div>
+                    <div class="insight-text">
+                        A design effect of 1.06 is excellent—close to simple random sampling (1.0). This indicates the weighting didn't significantly inflate variance, suggesting the raw sample was already reasonably representative.
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-subheader">🚩 Red Flags & Concerns</h3>
+
+            <!-- Critical Red Flags -->
+            <div style="background: #FFEBEE; border: 2px solid var(--red); border-radius: 14px; padding: 24px; margin-bottom: 24px;">
+                <h4 style="color: var(--red); font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 16px;">
+                    🚨 CRITICAL: Extremely Short Field Period
+                </h4>
+                <p style="line-height: 1.7; margin-bottom: 12px;">
+                    The survey was conducted over <strong>only 2 days (January 12-13, 2026)</strong>. This is unusually short for a comprehensive national survey and raises several concerns:
+                </p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><strong>Selection bias:</strong> Only the most engaged/available respondents can complete surveys in 48 hours</li>
+                    <li><strong>Missing demographics:</strong> Working adults, shift workers, and less connected populations may be underrepresented</li>
+                    <li><strong>Day-of-week effect:</strong> Sunday-Monday field period may skew toward certain respondent types</li>
+                    <li><strong>Reactive opinions:</strong> If news broke during this window, responses may reflect momentary reactions rather than settled views</li>
+                </ul>
+                <div style="background: white; padding: 12px; border-radius: 8px; margin-top: 12px;">
+                    <strong>Industry Standard:</strong> Most quality national polls use 4-7 day field periods. Two days is typically reserved for rapid-response tracking polls, not comprehensive issue surveys.
+                </div>
+            </div>
+
+            <div style="background: #FFEBEE; border: 2px solid var(--red); border-radius: 14px; padding: 24px; margin-bottom: 24px;">
+                <h4 style="color: var(--red); font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 16px;">
+                    🚨 CRITICAL: Unusable Subsample (BFB5)
+                </h4>
+                <p style="line-height: 1.7; margin-bottom: 12px;">
+                    Question BFB5 (lean approve/disapprove follow-up) has a base of <strong>N=21 total</strong>, with:
+                </p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>Democrats: <strong>N=1</strong> (one single respondent)</li>
+                    <li>Republicans: <strong>N=1</strong> (one single respondent)</li>
+                    <li>Independents: N=19</li>
+                </ul>
+                <p style="line-height: 1.7; margin-top: 12px;">
+                    Data from single respondents has <strong>no statistical validity</strong>. The 96% "skipped" rate suggests a problematic skip pattern or filter question. Any analysis using this data point should be disregarded entirely.
+                </p>
+            </div>
+
+            <div class="hidden-insight-grid">
+                <div class="hidden-insight-card" style="background: linear-gradient(135deg, #FFEBEE 0%, var(--white) 100%); border-color: var(--red);">
+                    <span class="hidden-badge" style="background: var(--red);">RED FLAG #1</span>
+                    <h4 style="color: var(--red);">Extreme Polarization Numbers</h4>
+                    <p>95% Democrat disapproval and 86% Republican approval represent near-unanimous partisan positions. While polarization is real, numbers this extreme could indicate:</p>
+                    <ul style="font-size: 13px; margin-top: 8px; margin-left: 16px;">
+                        <li>Partisan non-response bias</li>
+                        <li>Social desirability within groups</li>
+                        <li>Question order priming effects</li>
+                    </ul>
+                    <div class="hidden-metric">
+                        <span class="value" style="color: var(--red);">81pts</span>
+                        <span class="label">partisan gap is historically high</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card" style="background: linear-gradient(135deg, #FFEBEE 0%, var(--white) 100%); border-color: var(--red);">
+                    <span class="hidden-badge" style="background: var(--red);">RED FLAG #2</span>
+                    <h4 style="color: var(--red);">Independent Category Composition</h4>
+                    <p>The "Independent/Something else/Refused" category (N=480) is the <strong>largest group</strong>—larger than Democrats (378) or Republicans (359). This catch-all category combines:</p>
+                    <ul style="font-size: 13px; margin-top: 8px; margin-left: 16px;">
+                        <li>True independents</li>
+                        <li>Third-party supporters</li>
+                        <li>Non-response/refused</li>
+                    </ul>
+                    <div class="hidden-metric">
+                        <span class="value" style="color: var(--red);">39%</span>
+                        <span class="label">of sample in heterogeneous "other" category</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card" style="background: linear-gradient(135deg, #FFF3E0 0%, var(--white) 100%); border-color: #FF9800;">
+                    <span class="hidden-badge" style="background: #FF9800;">RED FLAG #3</span>
+                    <h4 style="color: #E65100;">Loaded Question Wording</h4>
+                    <p>Several questions contain potentially leading language:</p>
+                    <ul style="font-size: 13px; margin-top: 8px; margin-left: 16px;">
+                        <li>"<em>accused sex trafficker</em> Jeffrey Epstein" — prejudicial framing</li>
+                        <li>"<em>take possession</em> of Greenland <em>from Denmark</em>" — emphasizes conflict</li>
+                        <li>"<em>dominating</em> affairs" — charged terminology</li>
+                    </ul>
+                    <div class="hidden-metric">
+                        <span class="value" style="color: #E65100;">3+</span>
+                        <span class="label">questions with potentially biased wording</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card" style="background: linear-gradient(135deg, #FFF3E0 0%, var(--white) 100%); border-color: #FF9800;">
+                    <span class="hidden-badge" style="background: #FF9800;">RED FLAG #4</span>
+                    <h4 style="color: #E65100;">Registration Anomaly</h4>
+                    <p>Only <strong>61% of independents</strong> report being registered to vote, compared to 81% Democrats and 84% Republicans. This 20+ point gap is suspicious because:</p>
+                    <ul style="font-size: 13px; margin-top: 8px; margin-left: 16px;">
+                        <li>National registration is ~70% of eligible adults</li>
+                        <li>Panel members typically over-index on civic engagement</li>
+                        <li>May indicate data quality issues in the independent subsample</li>
+                    </ul>
+                    <div class="hidden-metric">
+                        <span class="value" style="color: #E65100;">23pts</span>
+                        <span class="label">registration gap (Rep vs Ind)</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card" style="background: linear-gradient(135deg, #FFF3E0 0%, var(--white) 100%); border-color: #FF9800;">
+                    <span class="hidden-badge" style="background: #FF9800;">RED FLAG #5</span>
+                    <h4 style="color: #E65100;">High "Don't Know" Variability</h4>
+                    <p>"Don't know" rates range dramatically across issues:</p>
+                    <ul style="font-size: 13px; margin-top: 8px; margin-left: 16px;">
+                        <li>Iran: 22%</li>
+                        <li>Epstein files: 19%</li>
+                        <li>Economy: 7%</li>
+                    </ul>
+                    <p style="font-size: 13px; margin-top: 8px;">High DK rates may indicate confusing questions, unfamiliar topics, or respondent fatigue late in survey.</p>
+                    <div class="hidden-metric">
+                        <span class="value" style="color: #E65100;">15pts</span>
+                        <span class="label">DK range across issues</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card" style="background: linear-gradient(135deg, #FFF3E0 0%, var(--white) 100%); border-color: #FF9800;">
+                    <span class="hidden-badge" style="background: #FF9800;">RED FLAG #6</span>
+                    <h4 style="color: #E65100;">Missing Demographic Crosstabs</h4>
+                    <p>The topline report provides <strong>no breakdowns</strong> by:</p>
+                    <ul style="font-size: 13px; margin-top: 8px; margin-left: 16px;">
+                        <li>Age groups</li>
+                        <li>Race/ethnicity</li>
+                        <li>Education level</li>
+                        <li>Income brackets</li>
+                        <li>Geographic region</li>
+                    </ul>
+                    <p style="font-size: 13px; margin-top: 8px;">Without these, we cannot assess representativeness or identify demographic patterns.</p>
+                    <div class="hidden-metric">
+                        <span class="value" style="color: #E65100;">0</span>
+                        <span class="label">demographic breakdowns provided</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card" style="background: linear-gradient(135deg, #E3F2FD 0%, var(--white) 100%); border-color: #2196F3;">
+                    <span class="hidden-badge" style="background: #2196F3;">CONCERN #7</span>
+                    <h4 style="color: #1565C0;">Question Order Effects</h4>
+                    <p>Presidential approval questions appear <strong>early in the survey</strong>, potentially priming all subsequent responses through a partisan lens. Greenland and military questions follow, possibly inflating partisan gaps on these topics.</p>
+                    <div class="hidden-metric">
+                        <span class="value" style="color: #1565C0;">Q2-Q6</span>
+                        <span class="label">approval Qs before issue Qs</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card" style="background: linear-gradient(135deg, #E3F2FD 0%, var(--white) 100%); border-color: #2196F3;">
+                    <span class="hidden-badge" style="background: #2196F3;">CONCERN #8</span>
+                    <h4 style="color: #1565C0;">Online Panel Limitations</h4>
+                    <p>Even probability-based online panels systematically underrepresent:</p>
+                    <ul style="font-size: 13px; margin-top: 8px; margin-left: 16px;">
+                        <li>Adults 65+ with limited internet access</li>
+                        <li>Rural populations</li>
+                        <li>Non-English speakers</li>
+                        <li>Lower-income households</li>
+                    </ul>
+                    <p style="font-size: 13px; margin-top: 8px;">Weighting can correct for known biases but not unknown ones.</p>
+                    <div class="hidden-metric">
+                        <span class="value" style="color: #1565C0;">~8%</span>
+                        <span class="label">of US adults lack home internet</span>
+                    </div>
+                </div>
+
+                <div class="hidden-insight-card" style="background: linear-gradient(135deg, #E3F2FD 0%, var(--white) 100%); border-color: #2196F3;">
+                    <span class="hidden-badge" style="background: #2196F3;">CONCERN #9</span>
+                    <h4 style="color: #1565C0;">Withheld Questions</h4>
+                    <p>Multiple questions are noted as <strong>"held for future release"</strong>:</p>
+                    <ul style="font-size: 13px; margin-top: 8px; margin-left: 16px;">
+                        <li>TM1128Y17_21</li>
+                        <li>TM3351Y25_2</li>
+                        <li>TM3351Y25</li>
+                    </ul>
+                    <p style="font-size: 13px; margin-top: 8px;">Selective release may indicate cherry-picking favorable results or ongoing analysis.</p>
+                    <div class="hidden-metric">
+                        <span class="value" style="color: #1565C0;">3+</span>
+                        <span class="label">questions withheld from release</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-subheader">📊 Data Reliability Assessment Matrix</h3>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Assessment Dimension</th>
+                        <th>Rating</th>
+                        <th>Confidence Level</th>
+                        <th>Key Concern</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Overall Approval Numbers</strong></td>
+                        <td style="color: #2E7D32; font-weight: 700;">HIGH</td>
+                        <td>±3-4%</td>
+                        <td>Consistent with other polls; reliable for topline</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Partisan Breakdowns</strong></td>
+                        <td style="color: var(--gold); font-weight: 700;">MODERATE</td>
+                        <td>±5-7%</td>
+                        <td>Extreme polarization may be slightly overstated</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Greenland Questions</strong></td>
+                        <td style="color: var(--gold); font-weight: 700;">MODERATE</td>
+                        <td>±4-5%</td>
+                        <td>High DK rates; opinions may be volatile</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Independent Subsample</strong></td>
+                        <td style="color: #FF9800; font-weight: 700;">LOW-MOD</td>
+                        <td>±6-8%</td>
+                        <td>Heterogeneous category; registration anomaly</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Military Force Questions</strong></td>
+                        <td style="color: #2E7D32; font-weight: 700;">HIGH</td>
+                        <td>±3-4%</td>
+                        <td>Large majorities; robust across subgroups</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2026 Election Questions</strong></td>
+                        <td style="color: var(--gold); font-weight: 700;">MODERATE</td>
+                        <td>±4-5%</td>
+                        <td>11 months out; vote intent is fluid</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Issue Approval Details</strong></td>
+                        <td style="color: var(--gold); font-weight: 700;">MODERATE</td>
+                        <td>±5-6%</td>
+                        <td>Question order may inflate partisan gaps</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BFB5 Lean Question</strong></td>
+                        <td style="color: var(--red); font-weight: 700;">UNUSABLE</td>
+                        <td>N/A</td>
+                        <td>N=1 for partisan subgroups; disregard entirely</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="section-subheader">📋 Skipped & "Not Sure" Rate Analysis</h3>
+
+            <div class="intro-box" style="background: linear-gradient(to right, #E3F2FD, var(--white)); border-color: #2196F3;">
+                <strong>Industry Norms for Non-Response:</strong><br>
+                • <span style="color: #2E7D32; font-weight: 600;">Good:</span> "Don't Know" / "Not Sure" under 10%<br>
+                • <span style="color: var(--gold); font-weight: 600;">Acceptable:</span> 10-20% for unfamiliar or complex policy topics<br>
+                • <span style="color: #FF9800; font-weight: 600;">Concerning:</span> 20-30% suggests question issues or topic unfamiliarity<br>
+                • <span style="color: var(--red); font-weight: 600;">Problematic:</span> Over 30% undermines finding reliability<br>
+                • <span style="color: #2E7D32; font-weight: 600;">Skipped rates</span> should generally be under 3-5%
+            </div>
+
+            <table class="data-table" style="margin-top: 20px;">
+                <thead>
+                    <tr>
+                        <th>Question Topic</th>
+                        <th>Don't Know / Not Sure</th>
+                        <th>Skipped</th>
+                        <th>Total Non-Response</th>
+                        <th>Assessment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Additional Military Bases</strong></td>
+                        <td>36%</td>
+                        <td>1%</td>
+                        <td style="color: var(--red); font-weight: 700;">37%</td>
+                        <td><span style="background: #FFEBEE; color: var(--red); padding: 3px 8px; border-radius: 4px; font-size: 12px;">⚠️ PROBLEMATIC</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Strategic Importance of Greenland</strong></td>
+                        <td>35%</td>
+                        <td>1%</td>
+                        <td style="color: var(--red); font-weight: 700;">36%</td>
+                        <td><span style="background: #FFEBEE; color: var(--red); padding: 3px 8px; border-radius: 4px; font-size: 12px;">⚠️ PROBLEMATIC</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Greenland Acquisition Approval</strong></td>
+                        <td>35%</td>
+                        <td>1%</td>
+                        <td style="color: var(--red); font-weight: 700;">36%</td>
+                        <td><span style="background: #FFEBEE; color: var(--red); padding: 3px 8px; border-radius: 4px; font-size: 12px;">⚠️ PROBLEMATIC</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Military Force for Greenland</strong></td>
+                        <td>24%</td>
+                        <td>1%</td>
+                        <td style="color: #FF9800; font-weight: 700;">25%</td>
+                        <td><span style="background: #FFF3E0; color: #E65100; padding: 3px 8px; border-radius: 4px; font-size: 12px;">⚡ CONCERNING</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Iran Handling</strong></td>
+                        <td>22%</td>
+                        <td>2%</td>
+                        <td style="color: #FF9800; font-weight: 700;">24%</td>
+                        <td><span style="background: #FFF3E0; color: #E65100; padding: 3px 8px; border-radius: 4px; font-size: 12px;">⚡ CONCERNING</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Epstein Files Handling</strong></td>
+                        <td>19%</td>
+                        <td>2%</td>
+                        <td style="color: #FF9800; font-weight: 700;">21%</td>
+                        <td><span style="background: #FFF3E0; color: #E65100; padding: 3px 8px; border-radius: 4px; font-size: 12px;">⚡ CONCERNING</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Western Hemisphere Dominance</strong></td>
+                        <td>24%</td>
+                        <td>2%</td>
+                        <td style="color: #FF9800; font-weight: 700;">26%</td>
+                        <td><span style="background: #FFF3E0; color: #E65100; padding: 3px 8px; border-radius: 4px; font-size: 12px;">⚡ CONCERNING</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Military Only for Direct Threats</strong></td>
+                        <td>11%</td>
+                        <td>2%</td>
+                        <td style="color: var(--gold); font-weight: 700;">13%</td>
+                        <td><span style="background: #FFF8E1; color: #F57C00; padding: 3px 8px; border-radius: 4px; font-size: 12px;">✓ ACCEPTABLE</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Foreign Policy Handling</strong></td>
+                        <td>13%</td>
+                        <td>2%</td>
+                        <td style="color: var(--gold); font-weight: 700;">15%</td>
+                        <td><span style="background: #FFF8E1; color: #F57C00; padding: 3px 8px; border-radius: 4px; font-size: 12px;">✓ ACCEPTABLE</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Venezuela Handling</strong></td>
+                        <td>13%</td>
+                        <td>2%</td>
+                        <td style="color: var(--gold); font-weight: 700;">15%</td>
+                        <td><span style="background: #FFF8E1; color: #F57C00; padding: 3px 8px; border-radius: 4px; font-size: 12px;">✓ ACCEPTABLE</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Crime Handling</strong></td>
+                        <td>11%</td>
+                        <td>2%</td>
+                        <td style="color: var(--gold); font-weight: 700;">13%</td>
+                        <td><span style="background: #FFF8E1; color: #F57C00; padding: 3px 8px; border-radius: 4px; font-size: 12px;">✓ ACCEPTABLE</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Economy Handling</strong></td>
+                        <td>7%</td>
+                        <td>2%</td>
+                        <td style="color: #2E7D32; font-weight: 700;">9%</td>
+                        <td><span style="background: #E8F5E9; color: #2E7D32; padding: 3px 8px; border-radius: 4px; font-size: 12px;">✓ GOOD</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cost of Living Handling</strong></td>
+                        <td>7%</td>
+                        <td>2%</td>
+                        <td style="color: #2E7D32; font-weight: 700;">9%</td>
+                        <td><span style="background: #E8F5E9; color: #2E7D32; padding: 3px 8px; border-radius: 4px; font-size: 12px;">✓ GOOD</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Overall Job Approval</strong></td>
+                        <td>-</td>
+                        <td>2%</td>
+                        <td style="color: #2E7D32; font-weight: 700;">2%</td>
+                        <td><span style="background: #E8F5E9; color: #2E7D32; padding: 3px 8px; border-radius: 4px; font-size: 12px;">✓ EXCELLENT</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; margin-bottom: 28px;">
+                <div class="insight-box warning">
+                    <div class="insight-title">🚩 Greenland Questions Have Problematic Non-Response</div>
+                    <div class="insight-text">
+                        Three Greenland-specific questions show 35-37% "Not Sure" rates—well above the 20% threshold for concern. This suggests:
+                        <ul style="margin-top: 8px; margin-left: 16px; line-height: 1.8;">
+                            <li>Topic unfamiliarity despite 78% awareness</li>
+                            <li>Opinions not yet crystallized</li>
+                            <li>Findings may shift significantly with events</li>
+                        </ul>
+                        <strong>Interpretation:</strong> Treat Greenland findings as soft/preliminary, not settled public opinion.
+                    </div>
+                </div>
+                <div class="insight-box success">
+                    <div class="insight-title">✓ Core Questions Meet Industry Standards</div>
+                    <div class="insight-text">
+                        Economic questions (7-9% non-response) and overall approval (2% skipped) are within acceptable norms. These findings are more reliable than Greenland-specific items. The pattern makes sense: people have formed views on familiar domestic issues but remain uncertain on novel foreign policy questions.
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box hidden">
+                <div class="insight-title">🔍 Hidden Pattern: Independent Non-Response is Highest</div>
+                <div class="insight-text">
+                    Across nearly all questions, the Independent/Other category shows the highest "Don't Know" and "Skipped" rates. Examples:
+                    <ul style="margin-top: 8px; margin-left: 16px; line-height: 1.8;">
+                        <li>Iran handling: 31% Ind DK vs. 12% Dem, 19% Rep</li>
+                        <li>Epstein files: 23% Ind DK vs. 6% Dem, 26% Rep</li>
+                        <li>Greenland strategic importance: 42% Ind unsure vs. 25% Dem, 34% Rep</li>
+                        <li>Skipped rates: 3-8% Ind vs. 0-1% Dem/Rep</li>
+                    </ul>
+                    This reinforces concerns about the Independent subsample quality—these respondents appear less engaged or more heterogeneous than partisan identifiers.
+                </div>
+            </div>
+
+            <h3 class="section-subheader">⚖️ Overall Verdict</h3>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px;">
+                <div style="background: linear-gradient(135deg, #E8F5E9 0%, var(--white) 100%); border: 2px solid #4CAF50; border-radius: 14px; padding: 24px;">
+                    <h4 style="color: #2E7D32; font-family: 'Playfair Display', serif; margin-bottom: 12px;">✅ What You CAN Rely On</h4>
+                    <ul style="line-height: 2; font-size: 15px;">
+                        <li>General direction of public opinion</li>
+                        <li>Existence of partisan divide (though magnitude uncertain)</li>
+                        <li>Strong opposition to military force (71% is robust)</li>
+                        <li>Cost of living as top voter priority</li>
+                        <li>Low support for Greenland acquisition (~17%)</li>
+                        <li>High concern about NATO alliance (66%)</li>
+                    </ul>
+                </div>
+                <div style="background: linear-gradient(135deg, #FFEBEE 0%, var(--white) 100%); border: 2px solid var(--red); border-radius: 14px; padding: 24px;">
+                    <h4 style="color: var(--red); font-family: 'Playfair Display', serif; margin-bottom: 12px;">⚠️ What You Should QUESTION</h4>
+                    <ul style="line-height: 2; font-size: 15px;">
+                        <li>Exact percentages (treat as ±4-5%, not ±2.9%)</li>
+                        <li>Independent voter characterizations</li>
+                        <li>Intensity comparisons (approve vs disapprove strength)</li>
+                        <li>Any finding based on BFB5 data</li>
+                        <li>Detailed issue-by-issue comparisons</li>
+                        <li>Durability of opinions (2-day snapshot only)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="background: var(--navy); color: white; padding: 28px; border-radius: 14px;">
+                <h4 style="font-family: 'Playfair Display', serif; margin-bottom: 14px;">🎯 Analyst Recommendation</h4>
+                <p style="line-height: 1.8; font-size: 15px;">
+                    <strong>This survey is reasonably reliable for directional insights but should not be treated as precision measurement.</strong> The probability-based methodology from a reputable firm provides a solid foundation, but the ultra-short field period, loaded question wording, and missing demographic detail introduce meaningful uncertainty. 
+                </p>
+                <p style="line-height: 1.8; font-size: 15px; margin-top: 12px;">
+                    <strong>Best practice:</strong> Use this data to identify trends and generate hypotheses, but triangulate with other polls before making high-stakes decisions. Weight findings with large margins (71% oppose military force) more heavily than narrow findings. Treat independent voter data with particular caution given the heterogeneous category composition and registration anomaly.
+                </p>
+                <div style="background: rgba(255,255,255,0.1); padding: 14px; border-radius: 8px; margin-top: 16px;">
+                    <strong>Reliability Score: 7/10</strong> — Good for general narrative; insufficient for precision claims
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-text">
+                <p style="font-family: 'Playfair Display', serif;">Data & Report Source: Reuters/Ipsos Survey conducted via KnowledgePanel®</p>
+                <small>This analysis is for informational purposes only. Survey conducted January 12-13, 2026. © 2026 All rights reserved to Reuters/IPSOS.</small>
+            </div>
+            <div class="footer-contact">
+                <p style="font-size: 14px; margin-bottom: 6px;">Data Analysis Prepared By</p>
+                <a href="mailto:aneesh@insights3d.com">aneesh@insights3d.com</a>
+            </div>
+        </div>
+        <div class="footer-stripe">
+            <div class="stripe-segment" style="background: var(--red);"></div>
+            <div class="stripe-segment" style="background: var(--white);"></div>
+            <div class="stripe-segment" style="background: var(--light-blue);"></div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Color palette
+        const colors = {
+            navy: '#0A3161',
+            red: '#B31942',
+            gold: '#C9A227',
+            lightBlue: '#1A4B8C',
+            lightRed: '#D63D5C'
+        };
+
+        // Chart.js default settings
+        Chart.defaults.font.family = "'Source Sans Pro', sans-serif";
+        Chart.defaults.color = '#333';
+
+        // Presidential Approval Chart
+        new Chart(document.getElementById('approvalChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Total', 'Democrat', 'Republican', 'Independent'],
+                datasets: [
+                    {
+                        label: 'Approve',
+                        data: [41, 5, 86, 30],
+                        backgroundColor: colors.navy,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Disapprove',
+                        data: [57, 95, 14, 65],
+                        backgroundColor: colors.red,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Intensity Chart
+        new Chart(document.getElementById('intensityChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Strongly Approve', 'Somewhat Approve', 'Somewhat Disapprove', 'Strongly Disapprove'],
+                datasets: [{
+                    data: [19, 22, 15, 43],
+                    backgroundColor: [colors.navy, colors.lightBlue, colors.lightRed, colors.red],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Issue Approval Chart
+        new Chart(document.getElementById('issueApprovalChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Crime', 'Economy', 'Venezuela', 'Foreign Policy', 'Iran', 'Cost of Living', 'Epstein Files'],
+                datasets: [
+                    {
+                        label: 'Total',
+                        data: [42, 36, 36, 34, 33, 30, 21],
+                        backgroundColor: colors.navy,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Democrats',
+                        data: [10, 6, 6, 3, 5, 4, 3],
+                        backgroundColor: '#1976D2',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Republicans',
+                        data: [87, 80, 79, 78, 72, 70, 47],
+                        backgroundColor: colors.red,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Independents',
+                        data: [29, 24, 24, 21, 22, 18, 13],
+                        backgroundColor: colors.gold,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Awareness Chart
+        new Chart(document.getElementById('awarenessChart'), {
+            type: 'pie',
+            data: {
+                labels: ['A lot (34%)', 'A little (44%)', 'Nothing at all (21%)'],
+                datasets: [{
+                    data: [34, 44, 21],
+                    backgroundColor: [colors.navy, colors.lightBlue, colors.red],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Greenland Approval Chart
+        new Chart(document.getElementById('greenlandApprovalChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Total', 'Democrat', 'Republican', 'Independent'],
+                datasets: [
+                    {
+                        label: 'Approve',
+                        data: [17, 2, 40, 9],
+                        backgroundColor: colors.navy,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Disapprove',
+                        data: [47, 79, 14, 51],
+                        backgroundColor: colors.red,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Not Sure',
+                        data: [35, 19, 46, 37],
+                        backgroundColor: colors.gold,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Military Force Chart
+        new Chart(document.getElementById('militaryForceChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Good Idea', 'Bad Idea', 'Not Sure'],
+                datasets: [
+                    {
+                        label: 'Total',
+                        data: [4, 71, 24],
+                        backgroundColor: colors.navy,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Democrats',
+                        data: [1, 89, 10],
+                        backgroundColor: '#1976D2',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Republicans',
+                        data: [8, 60, 32],
+                        backgroundColor: colors.red,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Independents',
+                        data: [2, 68, 26],
+                        backgroundColor: colors.gold,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // NATO Concern Chart
+        new Chart(document.getElementById('natoChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Very Concerned', 'Somewhat', 'Not Too', 'Not At All'],
+                datasets: [
+                    {
+                        label: 'Total',
+                        data: [37, 29, 20, 11],
+                        backgroundColor: colors.navy,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Democrats',
+                        data: [67, 24, 6, 3],
+                        backgroundColor: '#1976D2',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Republicans',
+                        data: [10, 31, 37, 21],
+                        backgroundColor: colors.red,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 80 }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // International Law Chart
+        new Chart(document.getElementById('intlLawChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Follow Laws/Treaties (84%)', 'Willing to Break (11%)', 'Skipped (5%)'],
+                datasets: [{
+                    data: [84, 11, 5],
+                    backgroundColor: [colors.navy, colors.red, '#999'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Strengthen/Weaken Chart
+        new Chart(document.getElementById('strengthWeakenChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Total', 'Democrats', 'Republicans', 'Independents'],
+                datasets: [
+                    {
+                        label: 'Weakens U.S. Position',
+                        data: [52, 87, 13, 58],
+                        backgroundColor: colors.red,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Strengthens U.S. Position',
+                        data: [43, 12, 86, 32],
+                        backgroundColor: colors.navy,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Vote Intent Chart
+        new Chart(document.getElementById('voteIntentChart'), {
+            type: 'pie',
+            data: {
+                labels: ['Democratic (35%)', 'Republican (32%)', 'Other/Undecided (33%)'],
+                datasets: [{
+                    data: [35, 32, 33],
+                    backgroundColor: ['#1976D2', colors.red, colors.gold],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Voting Issues Chart
+        new Chart(document.getElementById('votingIssuesChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Cost of Living', 'Dem Values', 'Immigration', 'Crime', 'Other'],
+                datasets: [
+                    {
+                        label: 'Total',
+                        data: [39, 25, 17, 7, 8],
+                        backgroundColor: colors.navy,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Democrats',
+                        data: [31, 50, 11, 3, 5],
+                        backgroundColor: '#1976D2',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Republicans',
+                        data: [40, 10, 29, 13, 5],
+                        backgroundColor: colors.red,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Independents',
+                        data: [42, 20, 11, 6, 13],
+                        backgroundColor: colors.gold,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 60 }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Polarization Chart
+        new Chart(document.getElementById('polarizationChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Overall Approval', 'Crime', 'Foreign Policy', 'Economy', 'Venezuela', 'Iran', 'Cost of Living', 'Epstein Files'],
+                datasets: [{
+                    label: 'Partisan Gap (Rep - Dem)',
+                    data: [81, 77, 75, 74, 73, 67, 66, 44],
+                    backgroundColor: [
+                        colors.red,
+                        colors.lightRed,
+                        colors.lightRed,
+                        colors.lightRed,
+                        colors.lightRed,
+                        colors.gold,
+                        colors.gold,
+                        colors.lightBlue
+                    ],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { beginAtZero: true, max: 100 }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
